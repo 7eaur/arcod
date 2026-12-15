@@ -84,7 +84,7 @@ body, .site-shell, .portal-main, .auth-layout, button, input, textarea, select {
 
 .project-carousel svg,
 .project-preview-backdrop button:not(.project-preview-close) svg,
-.frontview-switcher__arrows svg,
+.frontview-switcher__arrow svg,
 .client-portal-cta svg,
 .lw-foot a svg,
 .contact-form button svg {
@@ -118,5 +118,89 @@ input[type="tel"] {
   .frontview-switcher__choice {
     font-size: 10px;
     overflow-wrap: normal;
+  }
+}
+
+.lw-dot {
+  margin-right: 0;
+  margin-inline-end: 12px;
+}
+
+.lw-stamp {
+  left: auto;
+  inset-inline-start: calc(57% - 30px);
+}
+
+.project-carousel {
+  margin-left: 0;
+  margin-inline-start: calc(50% - 50vw);
+}
+
+.frontview-room__caption span:last-child {
+  text-align: end;
+}
+
+.frontview-switcher__choice {
+  text-align: start;
+}
+
+.frontview-switcher__progress i,
+.lw-motion [data-reveal="rule"] .index-rule {
+  transform-origin: right;
+}
+
+.frontview-switcher__swatches {
+  padding-left: 0;
+  padding-inline-start: 4px;
+}
+
+.frontview-switcher__swatch {
+  margin-left: 0;
+  margin-inline-start: -4px;
+}
+
+.frontview-switcher__arrow:hover:not(.frontview-switcher__arrow--next) svg {
+  transform: translateX(3px);
+}
+
+.frontview-switcher__arrow--next:hover svg {
+  transform: translateX(-3px);
+}
+
+.frontview-room__layer--in .style-room__canvas {
+  animation-name: frontview-floor-enter-rtl;
+}
+
+.frontview-room__layer--out .style-room__canvas {
+  animation-name: frontview-floor-exit-rtl;
+}
+
+@keyframes frontview-floor-enter-rtl {
+  0% { opacity: 0; transform: translate3d(100%, 0, 0); }
+  84% { opacity: 1; transform: translate3d(-.42%, 0, 0); }
+  to { opacity: 1; transform: translateZ(0); }
+}
+
+@keyframes frontview-floor-exit-rtl {
+  from { opacity: 1; transform: translateZ(0); }
+  to { opacity: 0; transform: translate3d(-100%, 0, 0); }
+}
+
+.enquiry-trap {
+  left: auto;
+  inset-inline-start: 0;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 520px) {
+  .frontview-switcher__tooltip {
+    inset-inline-start: 50%;
+    left: auto;
+    transform: translate(50%, 4px);
+  }
+
+  .frontview-switcher__swatch:first-child .frontview-switcher__tooltip {
+    inset-inline-start: 0;
+    transform: translateY(4px);
   }
 }
