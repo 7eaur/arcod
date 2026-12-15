@@ -110,3 +110,18 @@ html[dir="rtl"] .serif {
     font-size: 45px;
   }
 }
+
+.hero__swap--loading::before {
+  content: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__copy .h1 {
+    animation: hero-headline-settle 240ms var(--ease);
+  }
+}
+
+@keyframes hero-headline-settle {
+  from { transform: translateY(5px); }
+  to { transform: translateY(0); }
+}

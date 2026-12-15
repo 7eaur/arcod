@@ -69,7 +69,18 @@ test("Arabic pages, project metadata and mirrored gallery", () => {
     }
   }
   const app = read("dist/components/App.js");
-  assert.match(app, /splitType: `words`/);
-  assert.doesNotMatch(app, /splitType: `chars`/);
   assert.match(app, /x: \(\) => t\(\)/);
+});
+
+test("The hero headline is present before JavaScript and never waits for SplitText", () => {
+  const html = read("dist/index.html");
+  const heading = html.match(/<h1 class="h1">(.*?)<\/h1>/s)?.[1];
+  assert.equal(heading?.replace(/<[^>]*>/g, ""), "نبني مواقع تنبض بالحياة.");
+  const app = read("dist/components/App.js");
+  assert.doesNotMatch(app, /SplitText/);
+  assert.match(app, /children: `بالحياة\.`/);
+  const css = read("dist/styles/arabic.css");
+  const animation = css.match(/@keyframes hero-headline-settle \{([\s\S]*?)\n\}/)?.[1];
+  assert.match(animation, /transform: translateY/);
+  assert.doesNotMatch(animation, /opacity|visibility|clip|filter/);
 });
