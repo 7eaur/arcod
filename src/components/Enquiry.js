@@ -14,13 +14,13 @@ import {
 } from "../content/contact.js";
 import { RotatingText, ClickSpark } from "./MotionEffects.js";
 var serviceOptions = [
-  `Website`,
-  `Web app`,
-  `Client portal`,
-  `Desktop or mobile app`,
-  `AI automation`,
-  `Redesign`,
-  `Other`,
+  `موقع إلكتروني`,
+  `تطبيق ويب`,
+  `بوابة عملاء`,
+  `تطبيق حاسوب أو هاتف`,
+  `أتمتة بالذكاء الاصطناعي`,
+  `إعادة تصميم`,
+  `أخرى`,
 ];
 function Enquiry() {
   let sectionRef = React.useRef(null),
@@ -89,8 +89,21 @@ function Enquiry() {
     e.preventDefault();
     // Preview only. Never collect or transmit visitor details.
     const form = e.currentTarget;
+    // Keep validation in Arabic even when the browser UI uses another language.
+    for (const [field, message] of [
+      ["name", "أدخل اسمك الكامل."],
+      ["email", "أدخل عنوان بريد إلكتروني صحيحًا."],
+      ["message", "اكتب نبذة عن مشروعك."],
+    ]) {
+      const input = form.elements.namedItem(field);
+      if (!input.value.trim() || !input.validity.valid) {
+        setMessage(message);
+        input.focus();
+        return;
+      }
+    }
     if (!selectedServices.length) {
-      setMessage("Pick at least one thing you need.");
+      setMessage("اختر خدمة واحدة على الأقل.");
       return;
     }
     setMessage("");
@@ -134,22 +147,18 @@ function Enquiry() {
               jsxRuntime.jsx(`h2`, {
                 className: `enq__h`,
                 id: `enq-h`,
-                "aria-label": `Let's build your website.`,
+                "aria-label": `لنبنِ موقعك معًا.`,
                 children: jsxRuntime.jsxs(`span`, {
                   className: `enq__rot`,
                   "aria-hidden": `true`,
                   children: [
                     jsxRuntime.jsx(`span`, {
                       className: `serif`,
-                      children: `Let's build your`,
+                      children: `لنبنِ معًا`,
                     }),
                     jsxRuntime.jsx(RotatingText, {
-                      texts: [
-                        `website`,
-                        `web app`,
-                        `client portal`,
-                        `dashboard`,
-                      ],
+                      texts: [`موقعك`, `تطبيقك`, `بوابة عملائك`, `لوحة تحكمك`],
+                      splitBy: "words",
                       effect: `slide`,
                       rotationInterval: 2400,
                       staggerDuration: 0.02,
@@ -164,7 +173,7 @@ function Enquiry() {
               }),
               jsxRuntime.jsx(`p`, {
                 className: `enq__lead`,
-                children: `Free first call. Reply within a day.`,
+                children: `المكالمة الأولى مجانية. نرد خلال يوم.`,
               }),
               jsxRuntime.jsxs(`div`, {
                 className: `ecards`,
@@ -204,7 +213,7 @@ function Enquiry() {
                         className: `ecard__t`,
                         children: [
                           jsxRuntime.jsx(`small`, {
-                            children: `Email`,
+                            children: `البريد الإلكتروني`,
                           }),
                           jsxRuntime.jsx(`b`, {
                             children: contactEmail,
@@ -236,7 +245,7 @@ function Enquiry() {
                         className: `ecard__t`,
                         children: [
                           jsxRuntime.jsx(`small`, {
-                            children: `Call`,
+                            children: `اتصل بنا`,
                           }),
                           jsxRuntime.jsx(`b`, {
                             children: phoneLabel,
@@ -288,7 +297,7 @@ function Enquiry() {
                         className: `ecard__t`,
                         children: [
                           jsxRuntime.jsx(`small`, {
-                            children: `Instagram`,
+                            children: `إنستغرام`,
                           }),
                           jsxRuntime.jsx(`b`, {
                             children: `@avorastudio.app`,
@@ -344,23 +353,23 @@ function Enquiry() {
                         }),
                       }),
                       jsxRuntime.jsx(`h3`, {
-                        children: `Preview complete.`,
+                        children: `اكتملت التجربة.`,
                       }),
                       jsxRuntime.jsx(`p`, {
-                        children: `No enquiry was sent.`,
+                        children: `لم يُرسل أي طلب.`,
                       }),
                       jsxRuntime.jsx(`button`, {
                         type: `button`,
                         className: `btn btn--ghost`,
                         onClick: () => setStatus(`idle`),
-                        children: `Send another`,
+                        children: `جرّب مرة أخرى`,
                       }),
                     ],
                   })
                 : jsxRuntime.jsxs(`form`, {
                     className: `enq__form`,
                     onSubmit: handleSubmit,
-                    noValidate: false,
+                    noValidate: true,
                     children: [
                       jsxRuntime.jsxs(`div`, {
                         className: `enq__row`,
@@ -369,13 +378,13 @@ function Enquiry() {
                             className: `enq__field`,
                             children: [
                               jsxRuntime.jsx(`span`, {
-                                children: `Name`,
+                                children: `الاسم`,
                               }),
                               jsxRuntime.jsx(`input`, {
                                 name: `name`,
                                 required: true,
                                 autoComplete: `name`,
-                                placeholder: `Full name`,
+                                placeholder: `الاسم الكامل`,
                               }),
                             ],
                           }),
@@ -383,14 +392,14 @@ function Enquiry() {
                             className: `enq__field`,
                             children: [
                               jsxRuntime.jsx(`span`, {
-                                children: `Email`,
+                                children: `البريد الإلكتروني`,
                               }),
                               jsxRuntime.jsx(`input`, {
                                 name: `email`,
                                 type: `email`,
                                 required: true,
                                 autoComplete: `email`,
-                                placeholder: `you@company.com`,
+                                placeholder: `name@example.com`,
                               }),
                             ],
                           }),
@@ -400,7 +409,7 @@ function Enquiry() {
                         className: `enq__group`,
                         children: [
                           jsxRuntime.jsx(`legend`, {
-                            children: `What do you need?`,
+                            children: `ماذا تحتاج؟`,
                           }),
                           jsxRuntime.jsx(`div`, {
                             className: `enq__chips`,
@@ -426,13 +435,13 @@ function Enquiry() {
                         className: `enq__field`,
                         children: [
                           jsxRuntime.jsx(`span`, {
-                            children: `About the project`,
+                            children: `عن المشروع`,
                           }),
                           jsxRuntime.jsx(`textarea`, {
                             name: `message`,
                             required: true,
                             rows: 3,
-                            placeholder: `A few lines about your business and goals`,
+                            placeholder: `صف نشاطك وأهدافك في بضعة أسطر`,
                           }),
                         ],
                       }),
@@ -453,11 +462,7 @@ function Enquiry() {
                         jsxRuntime.jsxs(`p`, {
                           className: `enq__err`,
                           role: `alert`,
-                          children: [
-                            `Something went wrong. Please email us at `,
-                            contactEmail,
-                            `.`,
-                          ],
+                          children: [`حدث خطأ. راسلنا على `, contactEmail, `.`],
                         }),
                       jsxRuntime.jsx(`div`, {
                         className: `enq__foot`,
@@ -478,8 +483,8 @@ function Enquiry() {
                             disabled: status === `sending`,
                             children: [
                               status === `sending`
-                                ? `Sending…`
-                                : `Send enquiry`,
+                                ? `جارٍ الإرسال…`
+                                : `أرسل طلبك`,
                               jsxRuntime.jsx(`svg`, {
                                 width: `16`,
                                 height: `16`,

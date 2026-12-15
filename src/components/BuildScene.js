@@ -7,15 +7,15 @@ import {
 import { MascotSeat, _2 } from "./MascotScene.js";
 var C2 = [
     {
-      name: `Design agent`,
+      name: `وكيل التصميم`,
       tint: `#d9b77a`,
     },
     {
-      name: `Copy agent`,
+      name: `وكيل المحتوى`,
       tint: `#1f4d3a`,
     },
     {
-      name: `Build agent`,
+      name: `وكيل البرمجة`,
       tint: `#c3953f`,
     },
   ],
@@ -23,47 +23,47 @@ var C2 = [
     {
       a: 0,
       slot: `nav`,
-      say: `Laying out the nav`,
+      say: `ينسّق شريط التصفح`,
     },
     {
       a: 1,
       slot: `h1`,
-      say: `Writing the headline`,
+      say: `يكتب العنوان`,
     },
     {
       a: 0,
       slot: `img`,
-      say: `Drawing the hero image`,
+      say: `يرسم صورة الواجهة`,
     },
     {
       a: 1,
       slot: `h2`,
-      say: `Writing the subline`,
+      say: `يكتب العنوان الفرعي`,
     },
     {
       a: 1,
       slot: `copy`,
-      say: `Writing body copy`,
+      say: `يكتب المحتوى`,
     },
     {
       a: 2,
       slot: `cta`,
-      say: `Wiring the button`,
+      say: `يربط الزر`,
     },
     {
       a: 2,
       slot: `c1`,
-      say: `Building feature cards`,
+      say: `يبني بطاقات المزايا`,
     },
     {
       a: 0,
       slot: `c2`,
-      say: `Polishing the cards`,
+      say: `ينقّح البطاقات`,
     },
     {
       a: 2,
       slot: `c3`,
-      say: `Building feature cards`,
+      say: `يبني بطاقات المزايا`,
     },
   ],
   T2 = 1.1,
@@ -118,7 +118,7 @@ function BuildScene() {
             opacity: 1,
           }),
           (o.style.width = `100%`),
-          C2.forEach((e, t) => s(t, `Done`, `done`)));
+          C2.forEach((e, t) => s(t, `اكتمل`, `done`)));
         return;
       }
       let c = gsap.context(() => {
@@ -207,7 +207,7 @@ function BuildScene() {
         () => {
           (r(`.ac__slot`).forEach((e) => e.classList.remove(`on`)),
             (o.style.width = `0%`),
-            C2.forEach((e, t) => s(t, `Waiting for a task`, ``)));
+            C2.forEach((e, t) => s(t, `بانتظار مهمة`, ``)));
         },
         [],
         0,
@@ -263,7 +263,7 @@ function BuildScene() {
             },
             n + 1.1,
           ),
-          d[e.a] === t && u.call(() => s(e.a, `Done`, `done`), [], n + 1.3));
+          d[e.a] === t && u.call(() => s(e.a, `اكتمل`, `done`), [], n + 1.3));
       });
       let f = E2 + w2.length * T2 + 0.7;
       u.fromTo(
@@ -416,7 +416,7 @@ function BuildScene() {
       className: `ac`,
       ref: e,
       role: `img`,
-      "aria-label": `Avora's agents building a website: design, copy and build agents fill in the page piece by piece, then it goes live`,
+      "aria-label": `وكلاء أفورا للتصميم والكتابة والبرمجة يبنون الموقع جزءًا تلو الآخر ثم ينشرونه`,
       children: [
         jsxRuntime.jsx(`div`, {
           className: `ac__float ac__float--site`,
@@ -440,7 +440,7 @@ function BuildScene() {
                   }),
                   jsxRuntime.jsxs(`span`, {
                     className: `ac__live`,
-                    children: [jsxRuntime.jsx(`b`, {}), `Live`],
+                    children: [jsxRuntime.jsx(`b`, {}), `منشور`],
                   }),
                 ],
               }),
@@ -484,7 +484,7 @@ function BuildScene() {
                           }),
                           jsxRuntime.jsx(D2, {
                             id: `cta`,
-                            children: `Start →`,
+                            children: `ابدأ ←`,
                           }),
                         ],
                       }),
@@ -585,7 +585,7 @@ function BuildScene() {
                       }),
                       jsxRuntime.jsx(`span`, {
                         className: `ac__say`,
-                        children: `Waiting for a task`,
+                        children: `بانتظار مهمة`,
                       }),
                     ],
                   }),
@@ -614,10 +614,10 @@ function BuildScene() {
               jsxRuntime.jsxs(`span`, {
                 children: [
                   jsxRuntime.jsx(`strong`, {
-                    children: `Deployed`,
+                    children: `تم النشر`,
                   }),
                   jsxRuntime.jsx(`small`, {
-                    children: `42 checks passed · live in 1.2s`,
+                    children: `اجتاز 42 اختبارًا · نُشر في 1.2 ثانية`,
                   }),
                 ],
               }),

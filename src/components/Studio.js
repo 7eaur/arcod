@@ -96,40 +96,40 @@ var g4 = {
     {
       to: 5,
       suffix: `+`,
-      label: `Years designing software`,
+      label: `سنوات في تصميم البرمجيات`,
     },
     {
       to: 5,
       suffix: ``,
-      label: `Products live today`,
+      label: `منتجات تعمل اليوم`,
     },
     {
       to: 24,
-      suffix: `h`,
-      label: `Reply time on enquiries`,
+      suffix: ` س`,
+      label: `مدة الرد على الاستفسارات`,
     },
     {
       to: 1,
       suffix: ``,
-      label: `Team, from design to code`,
+      label: `فريق واحد للتصميم والبرمجة`,
     },
   ],
   y4 = [
     {
-      t: `Discover`,
-      d: `A free call to understand your business, your customers and what success looks like. You get a clear plan and quote.`,
+      t: `الاكتشاف`,
+      d: `مكالمة مجانية نفهم فيها نشاطك وعملاءك وكيف تقيس النجاح. تحصل بعدها على خطة واضحة وعرض سعر.`,
     },
     {
-      t: `Design`,
-      d: `We design in the browser, so you click through a real working version of your site or app from the first week.`,
+      t: `التصميم`,
+      d: `نصمّم في المتصفح لتجرّب نسخة تعمل من موقعك أو تطبيقك منذ الأسبوع الأول.`,
     },
     {
-      t: `Build`,
-      d: `Fast, secure, mobile-first code, with the tools behind it: forms, dashboards, payments and client portals.`,
+      t: `التطوير`,
+      d: `نطوّر برمجيات سريعة وآمنة تبدأ بالهاتف، مع النماذج ولوحات التحكم والمدفوعات وبوابات العملاء.`,
     },
     {
-      t: `Launch & support`,
-      d: `We put it live, connect your domain and analytics, then stay on to keep it fast and up to date.`,
+      t: `الإطلاق والدعم`,
+      d: `ننشر المشروع ونربط النطاق والتحليلات ونواصل دعمه ليبقى سريعًا ومحدّثًا.`,
     },
   ],
   b4 = ({ icon: e, children: t, tone: n }) =>
@@ -220,20 +220,20 @@ function Studio() {
           className: `studio__meta mono`,
           children: [
             jsxRuntime.jsx(`span`, {
-              children: `The studio`,
+              children: `الاستوديو`,
             }),
             jsxRuntime.jsx(`span`, {
-              children: `Avora`,
+              children: `أفورا`,
             }),
             jsxRuntime.jsx(`span`, {
-              children: `Websites · Apps · AI`,
+              children: `مواقع · تطبيقات · ذكاء اصطناعي`,
             }),
           ],
         }),
         jsxRuntime.jsx(`h2`, {
           className: `sr-only`,
           id: `about-h`,
-          children: `About Avora`,
+          children: `عن أفورا`,
         }),
         jsxRuntime.jsxs(`div`, {
           className: `avospot`,
@@ -244,7 +244,7 @@ function Studio() {
             jsxRuntime.jsxs(`p`, {
               className: `studio__say`,
               children: [
-                r(`We pair`),
+                r(`نجمع بين`),
                 jsxRuntime.jsx(b4, {
                   tone: `lime`,
                   icon: jsxRuntime.jsx(`svg`, {
@@ -258,10 +258,10 @@ function Studio() {
                       d: `M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6`,
                     }),
                   }),
-                  children: `design`,
+                  children: `التصميم`,
                 }),
                 ` `,
-                r(`and`),
+                r(`و`),
                 jsxRuntime.jsx(b4, {
                   tone: `violet`,
                   icon: jsxRuntime.jsx(`svg`, {
@@ -275,10 +275,10 @@ function Studio() {
                       d: `m8 6-6 6 6 6M16 6l6 6-6 6`,
                     }),
                   }),
-                  children: `engineering`,
+                  children: `الهندسة`,
                 }),
                 ` `,
-                r(`with real business`),
+                r(`ونستند إلى`),
                 jsxRuntime.jsx(b4, {
                   tone: `pink`,
                   icon: jsxRuntime.jsxs(`svg`, {
@@ -307,13 +307,13 @@ function Studio() {
                       }),
                     ],
                   }),
-                  children: `strategy`,
+                  children: `استراتيجية عمل`,
                 }),
                 ` `,
-                r(`to ship websites and apps that bring in customers, and`),
+                r(`لنطلق مواقع وتطبيقات تجذب العملاء`),
                 jsxRuntime.jsx(`span`, {
                   className: `serif w`,
-                  children: `keep them coming.`,
+                  children: `وتدفعهم للعودة.`,
                 }),
               ],
             }),
@@ -360,7 +360,7 @@ function Studio() {
                         jsxRuntime.jsx(`img`, {
                           className: `scard__avatar`,
                           src: `/img/prerit.webp`,
-                          alt: `Portrait of Prerit Rajput`,
+                          alt: `صورة بريريت راجبوت`,
                           width: 675,
                           height: 900,
                           loading: `lazy`,
@@ -369,18 +369,18 @@ function Studio() {
                           className: `scard__name`,
                           children: [
                             jsxRuntime.jsx(`h3`, {
-                              children: `Prerit Rajput`,
+                              children: `بريريت راجبوت`,
                             }),
                             jsxRuntime.jsx(`span`, {
                               className: `mono`,
-                              children: `Founder, Avora`,
+                              children: `مؤسس أفورا`,
                             }),
                           ],
                         }),
                       ],
                     }),
                     jsxRuntime.jsx(`p`, {
-                      children: `Five years in software design. COO at Livewell Design Studios. Leads websites, web apps and client portals.`,
+                      children: `خمس سنوات في تصميم البرمجيات. مدير العمليات في ليف ويل للتصميم، ويقود تطوير المواقع وتطبيقات الويب وبوابات العملاء.`,
                     }),
                     jsxRuntime.jsxs(`div`, {
                       className: `scard__links`,
@@ -393,7 +393,7 @@ function Studio() {
                               href: founderPortfolio,
                               target: `_blank`,
                               rel: `noopener`,
-                              "aria-label": `Prerit's portfolio`,
+                              "aria-label": `أعمال بريريت`,
                               children: [
                                 jsxRuntime.jsxs(`svg`, {
                                   width: `24`,
@@ -414,23 +414,23 @@ function Studio() {
                                     }),
                                   ],
                                 }),
-                                `Portfolio`,
+                                `معرض الأعمال`,
                               ],
                             }),
                             jsxRuntime.jsx(`a`, {
                               href: founderInstagram,
                               target: `_blank`,
                               rel: `noopener`,
-                              "aria-label": `Prerit on Instagram`,
-                              title: `Instagram`,
+                              "aria-label": `بريريت على إنستغرام`,
+                              title: `إنستغرام`,
                               children: jsxRuntime.jsx(_4.insta, {}),
                             }),
                             jsxRuntime.jsx(`a`, {
                               href: founderLinkedIn,
                               target: `_blank`,
                               rel: `noopener`,
-                              "aria-label": `Prerit on LinkedIn`,
-                              title: `LinkedIn`,
+                              "aria-label": `بريريت على لينكدإن`,
+                              title: `لينكدإن`,
                               children: jsxRuntime.jsx(_4.linkedin, {}),
                             }),
                           ],
@@ -438,7 +438,7 @@ function Studio() {
                         jsxRuntime.jsx(`a`, {
                           className: `scard__cta`,
                           href: `#enquire`,
-                          children: `Start a project →`,
+                          children: `ابدأ مشروعك ←`,
                         }),
                       ],
                     }),
@@ -453,7 +453,7 @@ function Studio() {
                         jsxRuntime.jsx(`img`, {
                           className: `scard__avatar`,
                           src: `/img/sawar.webp`,
-                          alt: `Portrait of Sawar Pratap Singh`,
+                          alt: `صورة ساوار براتاب سينغ`,
                           width: 220,
                           height: 220,
                           loading: `lazy`,
@@ -462,18 +462,18 @@ function Studio() {
                           className: `scard__name`,
                           children: [
                             jsxRuntime.jsx(`h3`, {
-                              children: `Sawar Pratap Singh`,
+                              children: `ساوار براتاب سينغ`,
                             }),
                             jsxRuntime.jsx(`span`, {
                               className: `mono`,
-                              children: `Co-founder, Avora`,
+                              children: `شريك مؤسس في أفورا`,
                             }),
                           ],
                         }),
                       ],
                     }),
                     jsxRuntime.jsx(`p`, {
-                      children: `Full-stack developer. Leads apps, AI and integrations: built Saymuse, an on-device dictation app for Mac, Windows and Linux, and Wayline, a commute app for web and iPhone.`,
+                      children: `مطوّر واجهات وخوادم يقود التطبيقات والذكاء الاصطناعي والتكاملات. طوّر سايميوز للإملاء المحلي على ماك وويندوز ولينكس، ووايلاين للتنقّل على الويب وآيفون.`,
                     }),
                     jsxRuntime.jsxs(`div`, {
                       className: `scard__links`,
@@ -485,24 +485,24 @@ function Studio() {
                               href: `https://sawarpratapsingh.vercel.app`,
                               target: `_blank`,
                               rel: `noopener`,
-                              "aria-label": `Sawar's portfolio`,
-                              title: `Portfolio`,
+                              "aria-label": `أعمال ساوار`,
+                              title: `معرض الأعمال`,
                               children: jsxRuntime.jsx(_4.web, {}),
                             }),
                             jsxRuntime.jsx(`a`, {
                               href: `https://github.com/SawarSingh`,
                               target: `_blank`,
                               rel: `noopener`,
-                              "aria-label": `Sawar on GitHub`,
-                              title: `GitHub`,
+                              "aria-label": `ساوار على غيت هب`,
+                              title: `غيت هب`,
                               children: jsxRuntime.jsx(_4.github, {}),
                             }),
                             jsxRuntime.jsx(`a`, {
                               href: `https://www.linkedin.com/in/sawar-singh-04a08514b/`,
                               target: `_blank`,
                               rel: `noopener`,
-                              "aria-label": `Sawar on LinkedIn`,
-                              title: `LinkedIn`,
+                              "aria-label": `ساوار على لينكدإن`,
+                              title: `لينكدإن`,
                               children: jsxRuntime.jsx(_4.linkedin, {}),
                             }),
                           ],
@@ -510,7 +510,7 @@ function Studio() {
                         jsxRuntime.jsx(`a`, {
                           className: `scard__cta`,
                           href: `#enquire`,
-                          children: `Start a project →`,
+                          children: `ابدأ مشروعك ←`,
                         }),
                       ],
                     }),
@@ -527,7 +527,7 @@ function Studio() {
                 jsxRuntime.jsx(`div`, {
                   className: `sproc`,
                   role: `list`,
-                  "aria-label": `How a project runs`,
+                  "aria-label": `مراحل تنفيذ المشروع`,
                   children: y4.map((e, r) =>
                     jsxRuntime.jsxs(
                       `div`,

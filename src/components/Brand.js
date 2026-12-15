@@ -77,7 +77,7 @@ function CopyEmail() {
                   d: `m5 12 5 5 9-10`,
                 }),
               }),
-              `Copied`,
+              `تم النسخ`,
             ],
           })
         : jsxRuntime.jsxs(jsxRuntime.Fragment, {
@@ -103,13 +103,13 @@ function CopyEmail() {
                   }),
                 ],
               }),
-              `Copy email`,
+              `انسخ البريد`,
             ],
           }),
       jsxRuntime.jsx(`span`, {
         className: `sr-only`,
         "aria-live": `polite`,
-        children: e ? `Email copied` : ``,
+        children: e ? `نُسخ البريد الإلكتروني` : ``,
       }),
     ],
   });

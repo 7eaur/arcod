@@ -47,9 +47,29 @@ test("Pages, local fonts and static module imports resolve in the build", () => 
 test("Enquiry is a local simulation", () => {
   const form = read("dist/components/Enquiry.js");
   assert.match(form, /preventDefault\(\)/);
-  assert.match(form, /No enquiry was sent/);
+  assert.match(form, /لم يُرسل أي طلب/);
   assert.doesNotMatch(
     form,
     /fetch\s*\(|XMLHttpRequest|sendBeacon|script\.google\.com/,
   );
+});
+
+test("Arabic pages, project metadata and mirrored gallery", () => {
+  for (const page of ["index", "privacy"]) {
+    assert.match(read("dist/" + page + ".html"), /<html lang="ar" dir="rtl">/);
+  }
+  for (const project of projects) {
+    for (const value of [
+      project.title,
+      project.text,
+      project.cta,
+      videoDescriptions[project.kind],
+    ]) {
+      assert.match(value, /\p{Script=Arabic}/u);
+    }
+  }
+  const app = read("dist/components/App.js");
+  assert.match(app, /splitType: `words`/);
+  assert.doesNotMatch(app, /splitType: `chars`/);
+  assert.match(app, /x: \(\) => t\(\)/);
 });

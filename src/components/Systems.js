@@ -10,24 +10,24 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 var steps = [
     {
       k: `01`,
-      t: `Collect`,
-      d: `Clients, plans and documents live in one place instead of chats and spreadsheets.`,
+      t: `التجميع`,
+      d: `بيانات العملاء والخطط والمستندات في مكان واحد بدلًا من المحادثات والجداول المتفرقة.`,
     },
     {
       k: `02`,
-      t: `Track`,
-      d: `Payments, due dates and progress update themselves the moment something changes.`,
+      t: `المتابعة`,
+      d: `تتحدّث المدفوعات والمواعيد ونسب الإنجاز فور حدوث أي تغيير.`,
     },
     {
       k: `03`,
-      t: `Record`,
-      d: `Every edit is logged with who, what and when, so nothing slips and nobody has to ask.`,
+      t: `التوثيق`,
+      d: `يُسجّل كل تعديل مع اسم صاحبه ووقته وتفاصيله، لتعرف دائمًا ما حدث.`,
     },
   ],
   U2 = [
-    [`16 Nov`, `2nd term`, `Updated`, `₹2,00,000 → ₹3,60,000`],
-    [`02 Nov`, `2nd term`, `Added`, `₹3,60,000 due 30 Nov`],
-    [`24 Oct`, `1st term`, `Paid`, `Receipt sent to client`],
+    [`16 نوفمبر`, `الدفعة الثانية`, `تعديل`, `₹2,00,000 → ₹3,60,000`],
+    [`02 نوفمبر`, `الدفعة الثانية`, `إضافة`, `₹3,60,000 في 30 نوفمبر`],
+    [`24 أكتوبر`, `الدفعة الأولى`, `مدفوع`, `أُرسل الإيصال للعميل`],
   ],
   W2 = () =>
     jsxRuntime.jsx(`svg`, {
@@ -78,14 +78,18 @@ function Systems() {
                 o = t(`.fc-recv`)[0],
                 s = (e) => `₹` + Math.round(e).toLocaleString(`en-IN`),
                 c = (e) => {
-                  ((r.textContent = Math.round(e) + `% received`),
+                  ((r.textContent = Math.round(e) + `٪ محصّل`),
                     (o.textContent = s(Math.round((12e3 * e) / 100) * 100)),
                     gsap.set(i, {
                       scaleX: e / 100,
                     }));
                   let t = e > 60 ? `paid` : e > 30 ? `part` : `due`;
                   ((a.textContent =
-                    t === `paid` ? `Paid` : t === `part` ? `Part paid` : `Due`),
+                    t === `paid`
+                      ? `مدفوع`
+                      : t === `part`
+                        ? `دفع جزئي`
+                        : `مستحق`),
                     (a.dataset.s = t));
                 };
               return (
@@ -114,7 +118,7 @@ function Systems() {
                   .from(
                     t(`.fc--clients`),
                     {
-                      xPercent: -70,
+                      xPercent: 70,
                       yPercent: 40,
                       rotation: -14,
                       opacity: 0,
@@ -126,7 +130,7 @@ function Systems() {
                   .from(
                     t(`.fc--add`),
                     {
-                      xPercent: -40,
+                      xPercent: 40,
                       yPercent: -120,
                       rotation: 10,
                       opacity: 0,
@@ -138,7 +142,7 @@ function Systems() {
                   .from(
                     t(`.fc--client-row`),
                     {
-                      x: -30,
+                      x: 30,
                       opacity: 0,
                       stagger: 0.12,
                       duration: 0.6,
@@ -148,7 +152,7 @@ function Systems() {
                   .from(
                     t(`.fc--project`),
                     {
-                      xPercent: 60,
+                      xPercent: -60,
                       yPercent: -50,
                       rotation: 12,
                       opacity: 0,
@@ -160,7 +164,7 @@ function Systems() {
                   .from(
                     t(`.fc--payment`),
                     {
-                      xPercent: 80,
+                      xPercent: -80,
                       yPercent: 30,
                       rotation: -9,
                       opacity: 0,
@@ -288,16 +292,16 @@ function Systems() {
                   className: `h2 flow__h`,
                   id: `flow-h`,
                   children: [
-                    `Your busywork, `,
+                    `مهامك اليومية، `,
                     jsxRuntime.jsx(`span`, {
                       className: `serif`,
-                      children: `on autopilot.`,
+                      children: `تعمل تلقائيًا.`,
                     }),
                   ],
                 }),
                 jsxRuntime.jsx(`p`, {
                   className: `flow__lead`,
-                  children: `Beyond the website, we build the systems that run your business: client portals and dashboards that make your process automated, structured and smooth. Like the payments manager we built for Livewell Design Studios.`,
+                  children: `نبني أيضًا أنظمة تدير أعمالك، من بوابات العملاء إلى لوحات التحكم، لتجري عملياتك تلقائيًا وبانتظام. مثالها نظام المدفوعات الذي طوّرناه لاستوديو ليف ويل للتصميم.`,
                 }),
                 jsxRuntime.jsx(`ol`, {
                   className: `flow__steps`,
@@ -332,7 +336,7 @@ function Systems() {
             jsxRuntime.jsxs(`div`, {
               className: `flow__stage`,
               role: `img`,
-              "aria-label": `Illustration of a client payments dashboard: a client list, project payment progress, a payment row and an automatic activity log`,
+              "aria-label": `لوحة مدفوعات تعرض العملاء وتقدّم سداد المشروع والدفعات وسجل النشاط التلقائي`,
               children: [
                 jsxRuntime.jsx(`div`, {
                   className: `flow__glow`,
@@ -348,11 +352,11 @@ function Systems() {
                         children: [
                           jsxRuntime.jsx(`span`, {
                             className: `fc-title`,
-                            children: `Clients`,
+                            children: `العملاء`,
                           }),
                           jsxRuntime.jsx(`span`, {
                             className: `fc-btn`,
-                            children: `+ Add`,
+                            children: `+ إضافة`,
                           }),
                         ],
                       }),
@@ -362,7 +366,7 @@ function Systems() {
                           jsxRuntime.jsxs(`span`, {
                             className: `on`,
                             children: [
-                              `Ongoing `,
+                              `جارٍ `,
                               jsxRuntime.jsx(`i`, {
                                 children: `2`,
                               }),
@@ -370,7 +374,7 @@ function Systems() {
                           }),
                           jsxRuntime.jsxs(`span`, {
                             children: [
-                              `Completed `,
+                              `مكتمل `,
                               jsxRuntime.jsx(`i`, {
                                 children: `5`,
                               }),
@@ -387,10 +391,10 @@ function Systems() {
                           jsxRuntime.jsxs(`div`, {
                             children: [
                               jsxRuntime.jsx(`b`, {
-                                children: `Aarav Homes`,
+                                children: `آراف هومز`,
                               }),
                               jsxRuntime.jsx(`small`, {
-                                children: `Sector 54 residence`,
+                                children: `منزل القطاع 54`,
                               }),
                             ],
                           }),
@@ -405,10 +409,10 @@ function Systems() {
                           jsxRuntime.jsxs(`div`, {
                             children: [
                               jsxRuntime.jsx(`b`, {
-                                children: `Mehra Studio`,
+                                children: `استوديو ميهرا`,
                               }),
                               jsxRuntime.jsx(`small`, {
-                                children: `Café fit-out`,
+                                children: `تجهيز مقهى`,
                               }),
                             ],
                           }),
@@ -424,12 +428,12 @@ function Systems() {
                     children: [
                       jsxRuntime.jsx(`small`, {
                         className: `fc-k`,
-                        children: `New client`,
+                        children: `عميل جديد`,
                       }),
                       jsxRuntime.jsxs(`div`, {
                         className: `fc-field`,
                         children: [
-                          `Kapoor Residence`,
+                          `منزل كابور`,
                           jsxRuntime.jsx(`span`, {
                             className: `fc-caret`,
                           }),
@@ -437,7 +441,7 @@ function Systems() {
                       }),
                       jsxRuntime.jsx(`div`, {
                         className: `fc-field fc-field--dim`,
-                        children: `30 – 40 – 30 plan`,
+                        children: `خطة 30 – 40 – 30`,
                       }),
                     ],
                   }),
@@ -454,11 +458,11 @@ function Systems() {
                             children: [
                               jsxRuntime.jsx(`span`, {
                                 className: `fc-title`,
-                                children: `Sector 54 residence`,
+                                children: `منزل القطاع 54`,
                               }),
                               jsxRuntime.jsx(`small`, {
                                 className: `fc-sub`,
-                                children: `Aarav Homes · 30 – 40 – 30 plan`,
+                                children: `آراف هومز · خطة 30 – 40 – 30`,
                               }),
                             ],
                           }),
@@ -475,11 +479,11 @@ function Systems() {
                             className: `fc-row`,
                             children: [
                               jsxRuntime.jsx(`small`, {
-                                children: `Project payment progress`,
+                                children: `تقدّم سداد المشروع`,
                               }),
                               jsxRuntime.jsx(`small`, {
                                 className: `fc-pct`,
-                                children: `72% received`,
+                                children: `72٪ محصّل`,
                               }),
                             ],
                           }),
@@ -493,7 +497,7 @@ function Systems() {
                               jsxRuntime.jsxs(`span`, {
                                 children: [
                                   jsxRuntime.jsx(`small`, {
-                                    children: `Received`,
+                                    children: `المحصّل`,
                                   }),
                                   jsxRuntime.jsx(`b`, {
                                     className: `fc-recv`,
@@ -505,10 +509,10 @@ function Systems() {
                                 className: `r`,
                                 children: [
                                   jsxRuntime.jsx(`small`, {
-                                    children: `Remaining`,
+                                    children: `المتبقي`,
                                   }),
                                   jsxRuntime.jsx(`b`, {
-                                    children: `auto`,
+                                    children: `تلقائي`,
                                   }),
                                 ],
                               }),
@@ -532,10 +536,10 @@ function Systems() {
                         className: `fc-pay`,
                         children: [
                           jsxRuntime.jsx(`b`, {
-                            children: `2nd term`,
+                            children: `الدفعة الثانية`,
                           }),
                           jsxRuntime.jsx(`small`, {
-                            children: `Due 30 Nov · auto reminder`,
+                            children: `30 نوفمبر · تذكير تلقائي`,
                           }),
                         ],
                       }),
@@ -546,7 +550,7 @@ function Systems() {
                       jsxRuntime.jsx(`span`, {
                         className: `fc-chip`,
                         "data-s": `paid`,
-                        children: `Paid`,
+                        children: `مدفوع`,
                       }),
                     ],
                   }),
@@ -563,17 +567,17 @@ function Systems() {
                             children: [
                               jsxRuntime.jsx(`small`, {
                                 className: `fc-k`,
-                                children: `Record`,
+                                children: `التوثيق`,
                               }),
                               jsxRuntime.jsx(`span`, {
                                 className: `fc-title`,
-                                children: `Payment history`,
+                                children: `سجل المدفوعات`,
                               }),
                             ],
                           }),
                           jsxRuntime.jsx(`span`, {
                             className: `fc-btn fc-btn--ghost`,
-                            children: `Logged automatically`,
+                            children: `تسجيل تلقائي`,
                           }),
                         ],
                       }),
@@ -593,7 +597,12 @@ function Systems() {
                                 }),
                                 jsxRuntime.jsx(`span`, {
                                   className:
-                                    `fc-act fc-act--` + e[2].toLowerCase(),
+                                    `fc-act fc-act--` +
+                                    {
+                                      تعديل: "updated",
+                                      إضافة: "added",
+                                      مدفوع: "paid",
+                                    }[e[2]],
                                   children: e[2],
                                 }),
                                 jsxRuntime.jsx(`span`, {
@@ -617,7 +626,7 @@ function Systems() {
                         className: `fc-ok`,
                         children: jsxRuntime.jsx(W2, {}),
                       }),
-                      `Receipt emailed to client`,
+                      `أُرسل الإيصال بالبريد`,
                     ],
                   }),
                 }),
@@ -629,7 +638,7 @@ function Systems() {
                       jsxRuntime.jsx(`span`, {
                         className: `fc-live`,
                       }),
-                      `Synced · 0 manual steps`,
+                      `تمت المزامنة · بلا تدخل يدوي`,
                     ],
                   }),
                 }),

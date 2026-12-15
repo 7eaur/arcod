@@ -17,49 +17,49 @@ var S4 = {
   },
   C4 = [
     {
-      app: `Website`,
-      act: `New order placed`,
+      app: `موقع إلكتروني`,
+      act: `طلب جديد`,
       icon: S4.bag,
       x: `0%`,
       y: `8%`,
-      h: `Order received`,
-      d: `Captured from your website and added to the dashboard.`,
+      h: `استلام الطلب`,
+      d: `استُلم الطلب من موقعك وأُضيف إلى لوحة التحكم.`,
     },
     {
-      app: `Invoicing`,
-      act: `Create & email invoice`,
+      app: `الفوترة`,
+      act: `إنشاء الفاتورة وإرسالها`,
       icon: S4.doc,
       x: `20.5%`,
       y: `52%`,
-      h: `Invoice sent`,
-      d: `PDF generated and emailed to the customer, no typing.`,
+      h: `إرسال الفاتورة`,
+      d: `أُنشئت فاتورة PDF وأُرسلت بالبريد إلى العميل دون إدخال يدوي.`,
     },
     {
-      app: `Dispatch`,
-      act: `Assign nearest driver`,
+      app: `التوزيع`,
+      act: `اختيار أقرب سائق`,
       icon: S4.send,
       x: `41%`,
       y: `8%`,
-      h: `Driver assigned`,
-      d: `Nearest free driver booked and the route optimised.`,
+      h: `تعيين السائق`,
+      d: `حُجز أقرب سائق متاح واختير له أفضل مسار.`,
     },
     {
-      app: `WhatsApp`,
-      act: `Send live updates`,
+      app: `واتساب`,
+      act: `إرسال تحديثات فورية`,
       icon: S4.chat,
       x: `61.5%`,
       y: `52%`,
-      h: `Customer updated`,
-      d: `WhatsApp message: “Arriving in about 20 minutes.”`,
+      h: `إبلاغ العميل`,
+      d: `رسالة واتساب «نصل إليك خلال 20 دقيقة تقريبًا».`,
     },
     {
-      app: `Payments`,
-      act: `Mark as paid`,
+      app: `المدفوعات`,
+      act: `تسجيل السداد`,
       icon: S4.pay,
       x: `82%`,
       y: `8%`,
-      h: `Delivered & paid`,
-      d: `Proof of delivery synced and the invoice marked paid.`,
+      h: `التسليم والسداد`,
+      d: `تمت مزامنة إثبات التسليم وسُجّلت الفاتورة كمدفوعة.`,
     },
   ],
   w4 = C4.length,
@@ -108,10 +108,10 @@ function Automations() {
                   n.classList.toggle(`done`, i === `done`),
                   (c[r].textContent =
                     i === `done`
-                      ? `Done`
+                      ? `اكتمل`
                       : i === `run`
-                        ? `Running…`
-                        : `Waiting`));
+                        ? `جارٍ التنفيذ…`
+                        : `انتظار`));
               }));
             for (let t = 0; t < w4 - 1; t++) {
               if (!p[t]) continue;
@@ -142,14 +142,14 @@ function Automations() {
                 s = i[n + 1].getBoundingClientRect(),
                 c;
               if (t) {
-                let t = r.left - e.left + 34;
+                let t = r.right - e.left - 34;
                 c = `M${t} ${r.bottom - e.top} L${t} ${s.top - e.top}`;
               } else {
-                let t = r.right - e.left,
+                let t = r.left - e.left,
                   n = r.top - e.top + r.height / 2,
-                  i = s.left - e.left,
+                  i = s.right - e.left,
                   a = s.top - e.top + s.height / 2,
-                  o = Math.max(40, (i - t) * 0.6);
+                  o = -Math.max(40, (t - i) * 0.6);
                 c = `M${t} ${n} C${t + o} ${n} ${i - o} ${a} ${i} ${a}`;
               }
               (a[n].setAttribute(`d`, c),
@@ -265,10 +265,10 @@ function Automations() {
                   className: `h2 a3__h`,
                   id: `a3-h`,
                   children: [
-                    `Let the work `,
+                    `دع العمل `,
                     jsxRuntime.jsx(`span`, {
                       className: `serif`,
-                      children: `run itself.`,
+                      children: `يسير تلقائيًا.`,
                     }),
                   ],
                 }),
@@ -277,7 +277,7 @@ function Automations() {
                 className: `a3__side`,
                 children: [
                   jsxRuntime.jsx(`p`, {
-                    children: `We connect your website, invoices, WhatsApp and payments so repetitive tasks happen on their own. Here's one order at a sample logistics company, start to finish.`,
+                    children: `نربط موقعك بالفواتير وواتساب والمدفوعات لتنجز المهام المتكررة تلقائيًا. تابع رحلة طلب في شركة نقل افتراضية من البداية حتى التسليم.`,
                   }),
                   jsxRuntime.jsxs(`div`, {
                     className: `a3__nums`,
@@ -289,7 +289,7 @@ function Automations() {
                             children: `24`,
                           }),
                           jsxRuntime.jsx(`small`, {
-                            children: `manual steps`,
+                            children: `خطوة يدوية`,
                           }),
                         ],
                       }),
@@ -300,7 +300,7 @@ function Automations() {
                             children: `0`,
                           }),
                           jsxRuntime.jsx(`small`, {
-                            children: `automated`,
+                            children: `خطوات مؤتمتة`,
                           }),
                         ],
                       }),
@@ -371,7 +371,7 @@ function Automations() {
                                 jsxRuntime.jsx(E4, {
                                   d: S4.bolt,
                                 }),
-                                `TRIGGER`,
+                                `البداية`,
                               ],
                             }),
                           jsxRuntime.jsx(`span`, {
@@ -393,7 +393,7 @@ function Automations() {
                             children: [
                               jsxRuntime.jsx(`i`, {}),
                               jsxRuntime.jsx(`b`, {
-                                children: `Waiting`,
+                                children: `انتظار`,
                               }),
                             ],
                           }),
@@ -418,10 +418,10 @@ function Automations() {
                     children: [
                       jsxRuntime.jsx(`span`, {
                         className: `mono`,
-                        children: `Start`,
+                        children: `البداية`,
                       }),
                       jsxRuntime.jsx(`b`, {
-                        children: `A new order comes in.`,
+                        children: `وصول طلب جديد.`,
                       }),
                     ],
                   }),

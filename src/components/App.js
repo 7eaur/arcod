@@ -224,7 +224,8 @@ function App() {
                   t = () => e.scrollWidth - innerWidth,
                   n = document.querySelector(`.hwork__count b`);
                 (gsap.to(e, {
-                  x: () => -t(),
+                  // Reveal later cards on the left while keeping the first card at the right.
+                  x: () => t(),
                   ease: `none`,
                   scrollTrigger: {
                     trigger: `.hwork__pin`,
@@ -304,54 +305,54 @@ function App() {
         }),
         jsxRuntime.jsxs(`nav`, {
           className: `nav`,
-          "aria-label": `Main`,
+          "aria-label": `التنقل الرئيسي`,
           children: [
             jsxRuntime.jsxs(`a`, {
               className: `nav__logo`,
               href: `#top`,
-              "aria-label": `Avora, back to top`,
+              "aria-label": `أفورا، العودة إلى الأعلى`,
               children: [
                 jsxRuntime.jsx(BrandIcon, {
                   size: 32,
                 }),
-                `Avora`,
+                `أفورا`,
               ],
             }),
             jsxRuntime.jsx(`a`, {
               className: `nl`,
               href: `#work`,
-              children: `Work`,
+              children: `أعمالنا`,
             }),
             jsxRuntime.jsx(`a`, {
               className: `nl`,
               href: `#craft`,
-              children: `Services`,
+              children: `خدماتنا`,
             }),
             jsxRuntime.jsx(`a`, {
               className: `nl`,
               href: `#flow`,
-              children: `Systems`,
+              children: `الأنظمة`,
             }),
             jsxRuntime.jsx(`a`, {
               className: `nl`,
               href: `#automations`,
-              children: `Automations`,
+              children: `الأتمتة`,
             }),
             jsxRuntime.jsx(`a`, {
               className: `nl`,
               href: `#about`,
-              children: `Studio`,
+              children: `الاستوديو`,
             }),
             jsxRuntime.jsx(`a`, {
               className: `nl`,
               href: `#enquire`,
-              children: `Contact`,
+              children: `تواصل معنا`,
             }),
             jsxRuntime.jsxs(`a`, {
               className: `btn`,
               href: `#enquire`,
               children: [
-                `Start a project `,
+                `ابدأ مشروعك `,
                 jsxRuntime.jsx(ArrowIcon, {
                   size: 14,
                 }),
@@ -386,13 +387,13 @@ function App() {
                 jsxRuntime.jsxs(`a`, {
                   className: `hero__scroll mono`,
                   href: `#work`,
-                  "aria-label": `Scroll to our work`,
+                  "aria-label": `انتقل إلى أعمالنا`,
                   children: [
                     jsxRuntime.jsx(`span`, {
                       className: `hero__mouse`,
                       children: jsxRuntime.jsx(`i`, {}),
                     }),
-                    `Scroll`,
+                    `مرّر`,
                   ],
                 }),
                 jsxRuntime.jsxs(`div`, {
@@ -403,43 +404,43 @@ function App() {
                       children: [
                         jsxRuntime.jsxs(`h1`, {
                           className: `h1`,
-                          "aria-label": `We build websites that feel alive.`,
+                          "aria-label": `نبني مواقع تنبض بالحياة.`,
                           children: [
                             jsxRuntime.jsx(SplitText, {
                               tag: `span`,
-                              text: `We build`,
-                              splitType: `chars`,
+                              text: `نبني`,
+                              splitType: `words`,
                               effect: `rise`,
                               trigger: `load`,
                               delay: 22,
                               duration: 1.1,
                               mask: true,
-                              textAlign: `left`,
+                              textAlign: `right`,
                             }),
                             ` `,
                             jsxRuntime.jsx(SplitText, {
                               tag: `span`,
                               className: `h1__green`,
-                              text: `websites`,
-                              splitType: `chars`,
+                              text: `مواقع`,
+                              splitType: `words`,
                               effect: `rise`,
                               trigger: `load`,
                               delay: 34,
                               duration: 1.2,
                               mask: true,
-                              textAlign: `left`,
+                              textAlign: `right`,
                             }),
                             ` `,
                             jsxRuntime.jsx(SplitText, {
                               tag: `span`,
-                              text: `that feel`,
-                              splitType: `chars`,
+                              text: `تنبض`,
+                              splitType: `words`,
                               effect: `rise`,
                               trigger: `load`,
                               delay: 46,
                               duration: 1.3,
                               mask: true,
-                              textAlign: `left`,
+                              textAlign: `right`,
                             }),
                             ` `,
                             jsxRuntime.jsx(`span`, {
@@ -447,13 +448,13 @@ function App() {
                               children: jsxRuntime.jsx(SplitText, {
                                 tag: `span`,
                                 className: `serif`,
-                                text: `alive.`,
-                                splitType: `chars`,
+                                text: `بالحياة.`,
+                                splitType: `words`,
                                 effect: `blur`,
                                 trigger: `load`,
                                 delay: 60,
                                 duration: 1.2,
-                                textAlign: `left`,
+                                textAlign: `right`,
                               }),
                             }),
                           ],
@@ -461,9 +462,9 @@ function App() {
                         jsxRuntime.jsxs(`p`, {
                           className: `lead`,
                           children: [
-                            `Avora is a design and development studio. We plan, build and launch websites, web apps and client portals for growing businesses, and `,
+                            `أفورا استوديو للتصميم والتطوير. نخطط ونصمّم ونطلق مواقع وتطبيقات ويب وبوابات عملاء للشركات التي تنمو، `,
                             jsxRuntime.jsx(`strong`, {
-                              children: `everything we ship is live`,
+                              children: `وكل ما نعرضه يعمل فعليًا`,
                             }),
                             `.`,
                           ],
@@ -478,7 +479,7 @@ function App() {
                                 className: `btn btn--lg`,
                                 href: `#work`,
                                 children: [
-                                  `See our work `,
+                                  `شاهد أعمالنا `,
                                   jsxRuntime.jsx(ArrowIcon, {}),
                                 ],
                               }),
@@ -518,10 +519,10 @@ function App() {
                           className: `h2`,
                           id: `work-h`,
                           children: [
-                            `Recent launches, `,
+                            `أحدث أعمالنا، `,
                             jsxRuntime.jsx(`span`, {
                               className: `serif`,
-                              children: `all live`,
+                              children: `جرّبها الآن`,
                             }),
                           ],
                         }),
@@ -628,7 +629,7 @@ function App() {
                   }),
                   jsxRuntime.jsx(`div`, {
                     className: `eyebrow mono`,
-                    children: `How we work`,
+                    children: `كيف نعمل`,
                   }),
                   jsxRuntime.jsx(_l, {
                     baseOpacity: 0.12,
@@ -638,13 +639,13 @@ function App() {
                     mode: `scrub`,
                     wordAnimationEnd: `bottom 55%`,
                     accentWords: [
-                      `browser`,
-                      `working`,
-                      `product`,
-                      `first`,
-                      `week`,
+                      `المتصفح`,
+                      `تعمل`,
+                      `نسخة`,
+                      `الأول`,
+                      `الأسبوع`,
                     ],
-                    children: `No endless decks or mockups. We design in the browser, so your team is clicking through a working product from the first week.`,
+                    children: `نبدأ بالتصميم في المتصفح مباشرة، لتجرّب مع فريقك نسخة تعمل من الأسبوع الأول، من دون عروض مطوّلة أو نماذج جامدة.`,
                   }),
                 ],
               }),
@@ -666,10 +667,10 @@ function App() {
                         className: `h2 reveal`,
                         id: `craft-h`,
                         children: [
-                          `What we build `,
+                          `ماذا نبني `,
                           jsxRuntime.jsx(`span`, {
                             className: `serif`,
-                            children: `for your business`,
+                            children: `لشركتك؟`,
                           }),
                         ],
                       }),
@@ -693,10 +694,10 @@ function App() {
                                 className: `copy`,
                                 children: [
                                   jsxRuntime.jsx(`h4`, {
-                                    children: `Websites, mobile first`,
+                                    children: `مواقع تبدأ من الهاتف`,
                                   }),
                                   jsxRuntime.jsx(`p`, {
-                                    children: `Fast, responsive sites designed for your customers' phones first, then scaled up to desktop. Built to bring in enquiries.`,
+                                    children: `نصمّم مواقع سريعة تناسب هواتف عملائك أولًا ثم الشاشات الأكبر، وتسهّل عليهم التواصل معك.`,
                                   }),
                                 ],
                               }),
@@ -714,7 +715,7 @@ function App() {
                                         duration: 1.6,
                                       }),
                                       jsxRuntime.jsx(`sup`, {
-                                        children: `live`,
+                                        children: `منشورة`,
                                       }),
                                     ],
                                   }),
@@ -723,7 +724,7 @@ function App() {
                                     style: {
                                       marginTop: 10,
                                     },
-                                    children: `products launched and running`,
+                                    children: `منتجات قيد التشغيل`,
                                   }),
                                 ],
                               }),
@@ -739,7 +740,7 @@ function App() {
                             className: `phone`,
                             children: jsxRuntime.jsx(`img`, {
                               src: `/img/bloom-phone.jpg`,
-                              alt: `Bloom's Today screen on a phone`,
+                              alt: `شاشة اليوم في تطبيق بلوم على الهاتف`,
                               loading: `lazy`,
                             }),
                           }),
@@ -751,16 +752,16 @@ function App() {
                         theme: `light`,
                         children: [
                           jsxRuntime.jsx(`h4`, {
-                            children: `Web apps and tools`,
+                            children: `تطبيقات وأدوات ويب`,
                           }),
                           jsxRuntime.jsx(`p`, {
-                            children: `Calculators, booking and logic that just work.`,
+                            children: `حاسبات وحجوزات وعمليات تعمل بسلاسة.`,
                           }),
                           jsxRuntime.jsxs(`div`, {
                             className: `ev`,
                             children: [
                               jsxRuntime.jsx(`small`, {
-                                children: `Total balance`,
+                                children: `الرصيد الإجمالي`,
                               }),
                               jsxRuntime.jsxs(`strong`, {
                                 children: [
@@ -786,10 +787,10 @@ function App() {
                         theme: `light`,
                         children: [
                           jsxRuntime.jsx(`h4`, {
-                            children: `Our stack`,
+                            children: `تقنياتنا`,
                           }),
                           jsxRuntime.jsx(`p`, {
-                            children: `Modern tools that get you live in weeks, not months.`,
+                            children: `أدوات حديثة تطلق مشروعك في أسابيع بدلًا من شهور.`,
                           }),
                           jsxRuntime.jsxs(`div`, {
                             className: `icons`,
@@ -799,7 +800,7 @@ function App() {
                                   src: `/assets/icons/replit-icon.svg`,
                                   width: 24,
                                   height: 24,
-                                  alt: `Replit`,
+                                  alt: `ريبليت`,
                                 }),
                               }),
                               jsxRuntime.jsx(`span`, {
@@ -807,7 +808,7 @@ function App() {
                                   src: `/assets/icons/claude.svg`,
                                   width: 24,
                                   height: 24,
-                                  alt: `Claude`,
+                                  alt: `كلود`,
                                 }),
                               }),
                               jsxRuntime.jsx(`span`, {
@@ -818,7 +819,7 @@ function App() {
                                   fill: `none`,
                                   stroke: `currentColor`,
                                   strokeWidth: `1.8`,
-                                  "aria-label": `Code`,
+                                  "aria-label": `برمجة`,
                                   children: jsxRuntime.jsx(`path`, {
                                     d: `m8 6-6 6 6 6M16 6l6 6-6 6`,
                                   }),
@@ -834,7 +835,7 @@ function App() {
                         theme: `light`,
                         children: [
                           jsxRuntime.jsx(`h4`, {
-                            children: `App design, end to end`,
+                            children: `تصميم التطبيق من البداية إلى الإطلاق`,
                           }),
                           jsxRuntime.jsxs(`div`, {
                             className: `rows`,
@@ -842,30 +843,30 @@ function App() {
                               jsxRuntime.jsxs(`div`, {
                                 children: [
                                   jsxRuntime.jsx(`span`, {
-                                    children: `Today · Calendar`,
+                                    children: `اليوم · التقويم`,
                                   }),
                                   jsxRuntime.jsx(`span`, {
-                                    children: `Bloom`,
-                                  }),
-                                ],
-                              }),
-                              jsxRuntime.jsxs(`div`, {
-                                children: [
-                                  jsxRuntime.jsx(`span`, {
-                                    children: `Check-in · Insights`,
-                                  }),
-                                  jsxRuntime.jsx(`span`, {
-                                    children: `Bloom`,
+                                    children: `بلوم`,
                                   }),
                                 ],
                               }),
                               jsxRuntime.jsxs(`div`, {
                                 children: [
                                   jsxRuntime.jsx(`span`, {
-                                    children: `Learn · Settings`,
+                                    children: `المتابعة · التحليلات`,
                                   }),
                                   jsxRuntime.jsx(`span`, {
-                                    children: `Bloom`,
+                                    children: `بلوم`,
+                                  }),
+                                ],
+                              }),
+                              jsxRuntime.jsxs(`div`, {
+                                children: [
+                                  jsxRuntime.jsx(`span`, {
+                                    children: `التعلّم · الإعدادات`,
+                                  }),
+                                  jsxRuntime.jsx(`span`, {
+                                    children: `بلوم`,
                                   }),
                                 ],
                               }),
@@ -883,16 +884,16 @@ function App() {
                             jsxRuntime.jsxs(`div`, {
                               children: [
                                 jsxRuntime.jsx(`h4`, {
-                                  children: `Content your customers understand`,
+                                  children: `محتوى يفهمه عملاؤك`,
                                 }),
                                 jsxRuntime.jsx(`p`, {
-                                  children: `We write and illustrate in plain words, like Bloom's Learn cards, so customers get it without a manual.`,
+                                  children: `نشرح بالكلمات البسيطة والرسوم، كما في بطاقات التعلّم في بلوم، ليفهم العميل من دون دليل.`,
                                 }),
                               ],
                             }),
                             jsxRuntime.jsx(`img`, {
                               src: `/img/bloom-learn.jpg`,
-                              alt: `Bloom's Learn section`,
+                              alt: `قسم التعلّم في بلوم`,
                               loading: `lazy`,
                             }),
                           ],
@@ -919,11 +920,11 @@ function App() {
                   jsxRuntime.jsx(BrandIcon, {
                     size: 32,
                   }),
-                  `© 2026 Avora`,
+                  `© 2026 أفورا`,
                 ],
               }),
               jsxRuntime.jsxs(`nav`, {
-                "aria-label": `Footer`,
+                "aria-label": `تذييل الصفحة`,
                 children: [
                   jsxRuntime.jsx(`a`, {
                     href: phoneLink,
@@ -933,11 +934,11 @@ function App() {
                     href: instagramUrl,
                     target: `_blank`,
                     rel: `noopener`,
-                    children: `Instagram`,
+                    children: `إنستغرام`,
                   }),
                   jsxRuntime.jsx(`a`, {
                     href: `/privacy.html`,
-                    children: `Privacy`,
+                    children: `الخصوصية`,
                   }),
                   jsxRuntime.jsxs(`a`, {
                     className: `foot__dash`,
@@ -965,7 +966,7 @@ function App() {
                           }),
                         ],
                       }),
-                      `Team dashboard`,
+                      `لوحة الفريق`,
                     ],
                   }),
                 ],
