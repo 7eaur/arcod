@@ -25,6 +25,38 @@ import { videoDescriptions } from "../content/videoDescriptions.js";
 import { BrandIcon, CopyEmail } from "./Brand.js";
 import { ArrowIcon } from "./ArrowIcon.js";
 import { projects } from "../content/projects.js";
+function HeroHeadline() {
+  const [elapsed] = React.useState(() => {
+    // Continue the entrance from the HTML heading when React replaces it.
+    const lastWord = document.querySelector(".hero-headline > .h1__alive");
+    const entry = lastWord?.getAnimations?.().find(
+      (animation) => animation.animationName === "hero-word-focus",
+    );
+    return entry?.currentTime ?? 0;
+  });
+  const words = ["نبني", "مواقع", "تنبض"];
+  return jsxRuntime.jsxs(`h1`, {
+    className: `h1 hero-headline`,
+    style: { "--hero-elapsed": `${elapsed}ms` },
+    children: [
+      ...words.flatMap((word, index) => [
+        jsxRuntime.jsx(`span`, {
+          className: `hero-headline__mask`,
+          children: jsxRuntime.jsx(`span`, {
+            className: index === 1 ? `hero-headline__word h1__green` : `hero-headline__word`,
+            children: word,
+          }),
+        }, word),
+        " ",
+      ]),
+      jsxRuntime.jsx(`span`, {
+        className: `hero-headline__word h1__alive serif`,
+        children: `بالحياة.`,
+      }),
+    ],
+  });
+}
+
 function App() {
   let pageRef = React.useRef(null),
     reduceMotion =
@@ -401,21 +433,7 @@ function App() {
                     jsxRuntime.jsxs(`div`, {
                       className: `hero__copy`,
                       children: [
-                        jsxRuntime.jsxs(`h1`, {
-                          className: `h1`,
-                          children: [
-                            `نبني `,
-                            jsxRuntime.jsx(`span`, {
-                              className: `h1__green`,
-                              children: `مواقع`,
-                            }),
-                            ` تنبض `,
-                            jsxRuntime.jsx(`span`, {
-                              className: `h1__alive serif`,
-                              children: `بالحياة.`,
-                            }),
-                          ],
-                        }),
+                        jsxRuntime.jsx(HeroHeadline, {}),
                         jsxRuntime.jsxs(`p`, {
                           className: `lead`,
                           children: [
