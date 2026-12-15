@@ -1,13 +1,1 @@
-{
-  "name": "arcod",
-  "private": true,
-  "type": "module",
-  "engines": {"node": ">=22.12"},
-  "scripts": {
-    "dev": "vite src --config vite.config.js",
-    "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test",
-    "preview": "vite preview"
-  },
-  "devDependencies": {"vite": "6.4.6"}
-}
+{"name":"livewell-preview","private":true,"scripts":{"dev":"node serve.mjs"}}

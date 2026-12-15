@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Browser tab version of avora-icon.svg: same A, larger and on a 16px grid so it stays sharp -->
-  <rect width="64" height="64" rx="16" fill="#1f4d3a"/>
-  <path d="M16 52V28a16 16 0 0 1 32 0v24" fill="none" stroke="#f5f1e8" stroke-width="8" stroke-linecap="round"/>
-  <path d="M16 40h32" fill="none" stroke="#f5f1e8" stroke-width="8"/>
-  <circle cx="32" cy="26" r="6" fill="#d9b77a"/>
-</svg>
