@@ -20,11 +20,13 @@ document.addEventListener('keydown', event => {
 
 const hero = document.querySelector('.hero');
 const light = document.querySelector('.lighting');
+const lightingState = document.querySelector('#lighting-state');
+const lightingHint = document.querySelector('.lighting-label');
 light.addEventListener('click', () => {
   const evening = hero.classList.toggle('is-evening');
   light.setAttribute('aria-pressed', String(evening));
-  light.setAttribute('aria-label', evening ? 'عرض المشهد بإضاءة النهار' : 'عرض المشهد بإضاءة المساء');
-  light.querySelector('.lighting-label').textContent = evening ? 'إضاءة النهار' : 'إضاءة المساء';
+  lightingState.textContent = evening ? 'وضع المساء' : 'وضع النهار';
+  lightingHint.textContent = evening ? 'اضغط على المصباح للنهار' : 'اضغط على المصباح للمساء';
 });
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,6 +50,8 @@ if (!motion.matches && 'IntersectionObserver' in window) {
 const gallery = document.querySelector('.gallery-track');
 const cards = Array.from(gallery.querySelectorAll('.gallery-card'));
 const filters = Array.from(document.querySelectorAll('[data-filter]'));
+const galleryCount = document.querySelector('.gallery-count');
+const formatCount = new Intl.NumberFormat('ar-SA');
 const previous = document.querySelector('[data-scroll="previous"]');
 const next = document.querySelector('[data-scroll="next"]');
 
@@ -69,6 +73,8 @@ for (const filter of filters) {
   filter.addEventListener('click', () => {
     for (const option of filters) option.setAttribute('aria-pressed', String(option === filter));
     for (const card of cards) card.hidden = filter.dataset.filter !== 'all' && card.dataset.category !== filter.dataset.filter;
+    const visible = cards.filter(card => !card.hidden).length;
+    galleryCount.textContent = visible === 2 ? 'تصوّران' : formatCount.format(visible) + ' تصوّرات';
     gallery.scrollTo({ left: 0, behavior: 'instant' });
     updateGalleryControls();
   });
@@ -88,7 +94,7 @@ for (const arrow of document.querySelectorAll('[data-scroll]')) {
 
 for (const card of cards) {
   card.addEventListener('click', () => {
-    const text = card.querySelector('span').textContent;
+    const text = card.querySelector('strong').textContent;
     image.src = card.querySelector('img').src;
     image.alt = text;
     caption.textContent = text;
@@ -105,13 +111,20 @@ const result = form.querySelector('.brief-result');
 const output = result.querySelector('textarea');
 const status = form.querySelector('.brief-status');
 
-for (const service of document.querySelectorAll('[data-service]')) {
-  service.addEventListener('click', () => {
-    form.elements.service.value = service.dataset.service;
-    result.hidden = true;
-    status.textContent = '';
+function clearDraft() {
+  result.hidden = true;
+  status.textContent = '';
+}
+
+for (const link of document.querySelectorAll('[data-service], [data-city]')) {
+  link.addEventListener('click', () => {
+    const field = link.hasAttribute('data-service') ? 'service' : 'city';
+    form.elements[field].value = link.dataset[field];
+    clearDraft();
   });
 }
+
+form.addEventListener('input', clearDraft);
 
 form.addEventListener('submit', event => {
   event.preventDefault();
