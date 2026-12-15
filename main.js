@@ -19,14 +19,14 @@ document.addEventListener('keydown', event => {
 });
 
 const hero = document.querySelector('.hero');
-const light = document.querySelector('.lighting');
-const lightingState = document.querySelector('#lighting-state');
-const lightingHint = document.querySelector('.lighting-label');
+const lamp = document.querySelector('.pl-wrap');
+const light = lamp.querySelector('.pl-button');
+
 light.addEventListener('click', () => {
-  const evening = hero.classList.toggle('is-evening');
-  light.setAttribute('aria-pressed', String(evening));
-  lightingState.textContent = evening ? 'وضع المساء' : 'وضع النهار';
-  lightingHint.textContent = evening ? 'اضغط على المصباح للنهار' : 'اضغط على المصباح للمساء';
+  const lit = lamp.classList.toggle('is-on');
+  hero.classList.toggle('is-evening', !lit);
+  document.body.classList.toggle('is-lit', lit);
+  light.setAttribute('aria-pressed', String(lit));
 });
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,14 +34,19 @@ if (!motion.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
+        entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
       }
     }
   }, { threshold: 0.07 });
   for (const element of document.querySelectorAll('[data-reveal]')) {
     if (element.getBoundingClientRect().top >= innerHeight) {
-      element.classList.add('will-reveal');
+      element.dataset.reveal ||= 'up';
+      element.classList.add('animate-on-scroll');
+      if (element.matches('.service, .region, .steps li')) {
+        const position = Array.from(element.parentElement.children).indexOf(element);
+        element.style.setProperty('--d', String(position % 2));
+      }
       observer.observe(element);
     }
   }
