@@ -1,0 +1,127 @@
+const navigation = document.querySelector('#navigation');
+const menu = document.querySelector('.menu');
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+  navigation.classList.toggle('is-open', open);
+}
+
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+navigation.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+const hero = document.querySelector('.hero');
+const light = document.querySelector('.lighting');
+light.addEventListener('click', () => {
+  const evening = hero.classList.toggle('is-evening');
+  light.setAttribute('aria-pressed', String(evening));
+  light.setAttribute('aria-label', evening ? 'عرض المشهد بإضاءة النهار' : 'عرض المشهد بإضاءة المساء');
+  light.querySelector('.lighting-label').textContent = evening ? 'إضاءة النهار' : 'إضاءة المساء';
+});
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.07 });
+  for (const element of document.querySelectorAll('[data-reveal]')) {
+    if (element.getBoundingClientRect().top >= innerHeight) {
+      element.classList.add('will-reveal');
+      observer.observe(element);
+    }
+  }
+}
+
+const gallery = document.querySelector('.gallery-track');
+const cards = Array.from(gallery.querySelectorAll('.gallery-card'));
+const filters = Array.from(document.querySelectorAll('[data-filter]'));
+const dialog = document.querySelector('.lightbox');
+const image = dialog.querySelector('img');
+const caption = dialog.querySelector('#preview-caption');
+
+for (const filter of filters) {
+  filter.addEventListener('click', () => {
+    for (const option of filters) option.setAttribute('aria-pressed', String(option === filter));
+    for (const card of cards) card.hidden = filter.dataset.filter !== 'all' && card.dataset.category !== filter.dataset.filter;
+    gallery.scrollTo({ left: 0, behavior: 'instant' });
+  });
+}
+
+for (const arrow of document.querySelectorAll('[data-scroll]')) {
+  arrow.addEventListener('click', () => {
+    const card = cards.find(item => !item.hidden);
+    if (!card) return;
+    const distance = card.offsetWidth + parseFloat(getComputedStyle(gallery).columnGap);
+    gallery.scrollBy({
+      left: arrow.dataset.scroll === 'next' ? -distance : distance,
+      behavior: motion.matches ? 'instant' : 'smooth'
+    });
+  });
+}
+
+for (const card of cards) {
+  card.addEventListener('click', () => {
+    const text = card.querySelector('span').textContent;
+    image.src = card.querySelector('img').src;
+    image.alt = text;
+    caption.textContent = text;
+    dialog.showModal();
+  });
+}
+dialog.querySelector('.close-preview').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+
+const form = document.querySelector('.brief');
+const result = form.querySelector('.brief-result');
+const output = result.querySelector('textarea');
+const status = form.querySelector('.brief-status');
+
+for (const service of document.querySelectorAll('[data-service]')) {
+  service.addEventListener('click', () => {
+    form.elements.service.value = service.dataset.service;
+    result.hidden = true;
+    status.textContent = '';
+  });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const { service, city, details } = form.elements;
+  if (!city.value.trim() || !details.value.trim()) {
+    status.textContent = 'أدخل المدينة ونبذة عن المشروع.';
+    return;
+  }
+  output.value = [
+    'السلام عليكم، أرغب في الاستفسار عن مشروع.',
+    'الخدمة: ' + service.value,
+    'المدينة: ' + city.value.trim(),
+    'نبذة: ' + details.value.trim()
+  ].join('\n');
+  result.hidden = false;
+  status.textContent = 'النص جاهز للنسخ والإرسال عبر إنستغرام.';
+});
+
+result.querySelector('.copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(output.value);
+    status.textContent = 'تم نسخ نص الرسالة.';
+  } catch {
+    output.select();
+    status.textContent = 'حددت لك نص الرسالة لتنسخه يدويًا.';
+  }
+});

@@ -1,10 +1,14 @@
 {
   "framework": null,
-  "outputDirectory": "public",
-  "buildCommand": "node build.mjs",
-  "rewrites": [{"source": "/sign-in", "destination": "/index.html"}],
-  "headers": [{"source": "/(.*)", "headers": [
-    {"key":"X-Robots-Tag","value":"noindex, nofollow"},
-    {"key":"Content-Security-Policy","value":"connect-src 'self' data: blob:; form-action 'none'; frame-ancestors 'self'; base-uri 'none'"}
-  ]}]
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
 }
