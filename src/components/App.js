@@ -7,6 +7,7 @@ import {
   arc_hc as Lenis,
   arc_Q as jsxRuntime,
   arc_Ec as Aurora,
+  arc_ol as SplitText,
   arc__l as _l,
   arc_Cl as Cl,
   arc_Ml as Magnet,
@@ -25,38 +26,6 @@ import { videoDescriptions } from "../content/videoDescriptions.js";
 import { BrandIcon, CopyEmail } from "./Brand.js";
 import { ArrowIcon } from "./ArrowIcon.js";
 import { projects } from "../content/projects.js";
-function HeroHeadline() {
-  const [elapsed] = React.useState(() => {
-    // Continue the entrance from the HTML heading when React replaces it.
-    const lastWord = document.querySelector(".hero-headline > .h1__alive");
-    const entry = lastWord?.getAnimations?.().find(
-      (animation) => animation.animationName === "hero-word-focus",
-    );
-    return entry?.currentTime ?? 0;
-  });
-  const words = ["نبني", "مواقع", "تنبض"];
-  return jsxRuntime.jsxs(`h1`, {
-    className: `h1 hero-headline`,
-    style: { "--hero-elapsed": `${elapsed}ms` },
-    children: [
-      ...words.flatMap((word, index) => [
-        jsxRuntime.jsx(`span`, {
-          className: `hero-headline__mask`,
-          children: jsxRuntime.jsx(`span`, {
-            className: index === 1 ? `hero-headline__word h1__green` : `hero-headline__word`,
-            children: word,
-          }),
-        }, word),
-        " ",
-      ]),
-      jsxRuntime.jsx(`span`, {
-        className: `hero-headline__word h1__alive serif`,
-        children: `بالحياة.`,
-      }),
-    ],
-  });
-}
-
 function App() {
   let pageRef = React.useRef(null),
     reduceMotion =
@@ -433,7 +402,67 @@ function App() {
                     jsxRuntime.jsxs(`div`, {
                       className: `hero__copy`,
                       children: [
-                        jsxRuntime.jsx(HeroHeadline, {}),
+                        jsxRuntime.jsxs(`h1`, {
+                          className: `h1`,
+                          "aria-label": `نبني مواقع تنبض بالحياة.`,
+                          children: [
+                            jsxRuntime.jsx(SplitText, {
+                              tag: `span`,
+                              text: `نبني`,
+                              splitType: `words`,
+                              effect: `rise`,
+                              trigger: `load`,
+                              waitForFonts: false,
+                              delay: 22,
+                              duration: 1.1,
+                              mask: true,
+                              textAlign: `right`,
+                            }),
+                            ` `,
+                            jsxRuntime.jsx(SplitText, {
+                              tag: `span`,
+                              className: `h1__green`,
+                              text: `مواقع`,
+                              splitType: `words`,
+                              effect: `rise`,
+                              trigger: `load`,
+                              waitForFonts: false,
+                              delay: 34,
+                              duration: 1.2,
+                              mask: true,
+                              textAlign: `right`,
+                            }),
+                            ` `,
+                            jsxRuntime.jsx(SplitText, {
+                              tag: `span`,
+                              text: `تنبض`,
+                              splitType: `words`,
+                              effect: `rise`,
+                              trigger: `load`,
+                              waitForFonts: false,
+                              delay: 46,
+                              duration: 1.3,
+                              mask: true,
+                              textAlign: `right`,
+                            }),
+                            ` `,
+                            jsxRuntime.jsx(`span`, {
+                              className: `h1__alive`,
+                              children: jsxRuntime.jsx(SplitText, {
+                                tag: `span`,
+                                className: `serif`,
+                                text: `بالحياة.`,
+                                splitType: `words`,
+                                effect: `blur`,
+                                trigger: `load`,
+                                waitForFonts: false,
+                                delay: 60,
+                                duration: 1.2,
+                                textAlign: `right`,
+                              }),
+                            }),
+                          ],
+                        }),
                         jsxRuntime.jsxs(`p`, {
                           className: `lead`,
                           children: [

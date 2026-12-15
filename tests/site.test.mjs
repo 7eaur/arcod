@@ -72,16 +72,11 @@ test("Arabic pages, project metadata and mirrored gallery", () => {
   assert.match(app, /x: \(\) => t\(\)/);
 });
 
-test("The Arabic headline has a CSS entrance independent of font and module loading", () => {
-  const html = read("dist/index.html");
-  const heading = html.match(/<h1 class="h1 hero-headline">(.*?)<\/h1>/s)?.[1];
-  assert.equal(heading?.replace(/<[^>]*>/g, ""), "نبني مواقع تنبض بالحياة.");
+test("The hero has one render path and its original entrance skips the font gate", () => {
+  assert.match(read("dist/index.html"), /<div id="root"><\/div>/);
   const app = read("dist/components/App.js");
-  assert.doesNotMatch(app, /SplitText|document\.fonts\.ready/);
-  assert.match(app, /entry\?\.currentTime/);
-  const css = read("dist/styles/arabic.css");
-  assert.match(css, /prefers-reduced-motion: no-preference/);
-  assert.match(css, /@keyframes hero-word-rise/);
-  assert.match(css, /@keyframes hero-word-focus/);
-  assert.match(css, /var\(--hero-elapsed, 0ms\)\) both/);
+  const headline = app.slice(app.indexOf("jsxRuntime.jsxs(`h1`"), app.indexOf("className: `lead`"));
+  assert.equal((headline.match(/waitForFonts: false/g) ?? []).length, 4);
+  assert.equal((headline.match(/effect: `rise`/g) ?? []).length, 3);
+  assert.match(headline, /effect: `blur`/);
 });
