@@ -48,6 +48,19 @@ if (!motion.matches && 'IntersectionObserver' in window) {
 const gallery = document.querySelector('.gallery-track');
 const cards = Array.from(gallery.querySelectorAll('.gallery-card'));
 const filters = Array.from(document.querySelectorAll('[data-filter]'));
+const previous = document.querySelector('[data-scroll="previous"]');
+const next = document.querySelector('[data-scroll="next"]');
+
+function updateGalleryControls() {
+  const offset = Math.max(0, -gallery.scrollLeft);
+  const end = gallery.scrollWidth - gallery.clientWidth;
+  previous.disabled = offset < 2;
+  next.disabled = offset >= end - 2;
+}
+
+gallery.addEventListener('scroll', updateGalleryControls, { passive: true });
+window.addEventListener('resize', updateGalleryControls);
+updateGalleryControls();
 const dialog = document.querySelector('.lightbox');
 const image = dialog.querySelector('img');
 const caption = dialog.querySelector('#preview-caption');
@@ -57,6 +70,7 @@ for (const filter of filters) {
     for (const option of filters) option.setAttribute('aria-pressed', String(option === filter));
     for (const card of cards) card.hidden = filter.dataset.filter !== 'all' && card.dataset.category !== filter.dataset.filter;
     gallery.scrollTo({ left: 0, behavior: 'instant' });
+    updateGalleryControls();
   });
 }
 

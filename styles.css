@@ -148,3 +148,5 @@ h3{font-size:clamp(1.18rem,2vw,1.8rem);font-weight:600}
   *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
   .will-reveal{opacity:1;transform:none}
 }
+
+.gallery-controls button:disabled { opacity: .42; cursor: default; }
